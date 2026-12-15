@@ -1,0 +1,110 @@
+# [ A ] Create YAML Pipeline
+# -------------------------------------------------------------------------------------------------------------------------
+
+# [ B ] Trigger Manually
+# -------------------------------------------------------------------------------------------------------------------------
+trigger:
+- none
+
+
+# [ C ] Test Plan, Test Suite, Run Name
+# -------------------------------------------------------------------------------------------------------------------------
+parameters:
+- name: TargetAgent
+  displayName: 'Select Target Agent'
+  type: string
+  default: 'NNHQ1WS5115856'
+  values:
+  - 'NNHQ1WS5115856'
+  - 'NNHQ1WS5115856-2'
+  - 'NNHQ1WS5115856-3'
+  - 'NNHQ1ML5115273'
+  - 'NNHQ??????????-?'
+- name: TEST_PLAN_ID
+  type: string
+  default: "1250232"
+- name: TEST_SUITE_ID
+  type: string
+  default: "1263109"
+- name: RUN_NAME
+  type: string
+  default: "QM Playwright Test Plan Run"
+
+
+# [ D ] RDP Remote into NNHQ1WS5115856
+# -------------------------------------------------------------------------------------------------------------------------
+variables:
+  - name: AgentNameAlias
+    value: ${{ parameters.TargetAgent }}
+
+pool:
+  name: 'QA'
+  demands:
+  - Agent.Name -equals $(AgentNameAlias)
+
+
+# [ E ] Git config : Make sure to checkout selected branch (ex.:'main') to the remote Agent "NNHQ1WS5115856:C:\agent\_work"
+# -------------------------------------------------------------------------------------------------------------------------
+steps:
+- checkout: self
+
+
+# [ F ] Python : confirm python v3.12 is installed on NNHQ1WS5115856
+# -------------------------------------------------------------------------------------------------------------------------
+
+#- task: UsePythonVersion@0
+#  inputs:
+#    versionSpec: '3.12'
+
+- script: py -3.12 --version
+  displayName: 'Check required Python version'
+
+
+
+# [ G ] Dependencies : Run the depedencies installer | Do it manually in the Agent, don't waste time each run !!! Tanks u !
+# -------------------------------------------------------------------------------------------------------------------------
+
+#- script: |
+#    python -m pip install --upgrade pip
+#    python -m pip install pytest pytest-html requests
+#  displayName: Install Python dependencies
+
+
+# [ H ] Resolve Test Cases : 
+# -------------------------------------------------------------------------------------------------------------------------
+# OUTPUT : test_cases.json file with the list of Test Case ID's in the selected ADO Test Plan
+# -------------------------------------------------------------------------------------------------------------------------
+# TEST :
+# > python .\scripts\resolve_test_cases.py --org IRCC --project GCMS --pat bymtppqlvgmf4di7b7lve7tnv2ekf5mjz5uy2odlqhw3kqrcglya 
+# --plan-id 1250232 --suite-id 1264570 --run_name Adnane-Pipeline-Run --build_id 12345 --run-by-id 2a599e4b-6d40-4c71-98af-1129b4c98590 
+# --run-by-name "Stitou, Adnane (IRCC IRCC)" --run-by-email Adnane.Stitou@cic.gc.ca
+- powershell: |
+    python scripts/resolve_test_cases.py `
+      --org "IRCC" `
+      --project "GCMS" `
+      --pat "$(System.AccessToken)" `
+      --plan-id "${{ parameters.TEST_PLAN_ID }}" `
+      --suite-id "${{ parameters.TEST_SUITE_ID }}" `
+      --run_name "${{ parameters.RUN_NAME }}" `
+      --build_id "$(Build.BuildId)" `
+      --run-by-id "$(Build.RequestedForId)" `
+      --run-by-name "$(Build.RequestedFor)" `
+      --run-by-email "$(Build.RequestedForEmail)"
+  displayName: Resolve Azure DevOps test case IDs, Run matching Pytest scripts, and populate outcomes and reports back to ADO
+  env:
+    AZURE_DEVOPS_PAT: $(AZURE_DEVOPS_PAT)
+
+
+# [ I ] Publish Test Results Artifacts ; does this on-premise ADO have an Artifactory ? Ask DPS
+# -------------------------------------------------------------------------------------------------------------------------
+#- task: PublishTestResults@2
+#  inputs:
+#    testResultsFormat: 'JUnit'
+#    testResultsFiles: 'results/*.xml'
+#    failTaskOnFailedTests: false
+
+#- task: PublishPipelineArtifact@1
+#  inputs:
+#    targetPath: 'reports'
+#    artifact: 'ado-pytest-reports'
+#  displayName: Publish report artifacts

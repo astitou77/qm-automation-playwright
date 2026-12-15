@@ -1,0 +1,21 @@
+[project]
+name = "playwright-ircc-tests"
+version = "0.1.2"
+description = "IRCC > DSSI > AppDev > QM : End-to-End Automation Framework Dependencies"
+dependencies = [
+    "pytest>=8.0.0",
+    "pytest-playwright>=0.8.0",
+    "pytest-xdist>=3.8.0",
+    "dotenv>=0.9.9",
+    "python-dotenv>=1.2.1",
+    "cryptography>=49.0.0",
+    "Faker>=40.36.0",
+    "pytest-html>=4.2.0",
+    "python-slugify>=8.0.4",
+    "requests>=2.32.5",
+    "importlib>=1.0.4",
+    "twilio>=9.12.0",
+    #"pandas>=3.0.5",
+    #"beautifulsoup4>=4.15.0",
+    # pip install --upgrade pyscreeze pillow opencv-python pyautogui
+]
