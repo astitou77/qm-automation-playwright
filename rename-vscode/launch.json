@@ -1,0 +1,60 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Playwright Codegen (English)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "playwright",
+      "args": [
+          "codegen",
+          "https://example.com"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "IRCC QM: Dynamic Test Explorer Debugger",
+      "type": "debugpy",
+      "request": "launch",
+      "purpose": ["debug-test"],
+      "program": "${file}",
+      //"python": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-v",
+        "--env=${input:pickEnv}",
+        "--lang=${input:pickLang}"
+      ],
+      "env": {
+        "TEST_ENV": "${input:pickEnv}",
+        "TEST_LANG": "${input:pickLang}",
+        "TEST_BROWSER": "${input:pickBrowser}"
+      },
+      "envFile": "${workspaceFolder}/env/${input:pickEnv}.env",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "pickEnv",
+      "type": "pickString",
+      "description": "Select the target test environment:",
+      "options": ["DEV", "PEF-A", "STE-B", "STG"],
+      "default": "STE-B"
+    },
+    {
+      "id": "pickLang",
+      "type": "pickString",
+      "description": "Select the target language:",
+      "options": ["ENG", "FR"],
+      "default": "ENG"
+    },
+      {
+      "id": "pickBrowser",
+      "type": "pickString",
+      "description": "Select the target browser:",
+      "options": ["Chromium", "MSEdge", "Firefox"],
+      "default": "Chromium"
+    }
+  ]
+}
