@@ -52,31 +52,31 @@ SCENARIO_CONFIGS = [
         get_scenario1_data,
         1,
         1264146,                                                                # ADO TC ID#
-        "7 REF > Regression-1 : Individual (adult) - By Applicant",
+        "2 Java App > Regression-1 : Login to Java App",
     ),
     (
         get_scenario2_data,
         1,
-        0000000,
-        "7 REF > Regression-2 : Group (2 parents, 2 children) - By Applicant",
+        6789123,
+        "2 Java App > Regression-2 : Add new employee to java app",
     ),
     (
         get_scenario3_data,
         1,
-        0000000,
-        "7 REF > Regression-3 : Individual (adult) - By Representative",
+        1234567,
+        "2 Java App > Regression-3 : Search employee in the java app",
     ),
     (
         get_scenario4_data,
         1,
-        0000000,
-        "7 REF > Regression-4 : Group (2 parents, 2 children) - By Representative",
+        8912345,
+        "2 Java App > Regression-4 : Delete employee in the java app",
     ),
     (
         get_scenario5_data,
         1,
-        0000000,
-        "7 REF > Regression-5 : Group (18 applicants - 2 parents, 16 children) - By Representative",
+        7891234,
+        "2 Java App > Regression-5 : Send SMTP Email from the java app",
     ),
 ]
 

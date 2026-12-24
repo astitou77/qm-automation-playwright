@@ -26,7 +26,7 @@ import importlib
 
 #@pytest.mark.title("7 REF > Regression-1 : Individual (adult) - By Applicant")
 #@pytest.mark.ado_test_case(1264146)
-def get_ppt_scenario1_data():
+def get_python_app_scenario1_data():
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
     #                            TEST CASE DESCRIPTION                            #

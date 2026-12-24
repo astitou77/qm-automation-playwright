@@ -26,7 +26,7 @@ from requests.auth import HTTPBasicAuth
 
 {
 'id': 134859324, 
-'url': 'https://alm-tfs.apps.ci.gc.ca/tfs/IRCC/GCMS/_apis/test/Plans/1250232/Suites/1264570/Points/134859324', 
+'url': 'https://myAzureDevOps/tfs/myORG/myPROJECT/_apis/test/Plans/1250232/Suites/1264570/Points/134859324', 
 'assignedTo': {'displayName': None, 'id': '00000000-0000-0000-0000-000000000000'}, 
 'automated': False, 
 'configuration': {'id': '285', 'name': 'English, Edge Chromium, STE-B, Win 11'}, 
@@ -36,8 +36,8 @@ from requests.auth import HTTPBasicAuth
 'state': 'Ready', 
 'lastResultState': 'Unspecified', 
 'testCase': {'id': '1264114', 'name': ' 1. TR > 1.2 TRV > Scenario #1 : [Single Applicant]', 
-'url': 'https://alm-tfs.apps.ci.gc.ca/tfs/IRCC/_apis/wit/workItems/1264114', 
-'webUrl': 'https://alm-tfs.apps.ci.gc.ca/tfs/web/wi.aspx?pcguid=6a2d35c3-56ca-40fe-a98a-430c97713179&id=1264114'}, 
+'url': 'https://myAzureDevOps/tfs/myORG/_apis/wit/workItems/1264114', 
+'webUrl': 'https://myAzureDevOps/tfs/web/wi.aspx?pcguid=6a2d35c3-56ca-40fe-a98a-430c97713179&id=1264114'}, 
 'workItemProperties': [{'workItem': {'key': 'Microsoft.VSTS.TCM.AutomationStatus', 'value': 'Not Automated'}}, 
 				    {'workItem': {'key': 'Microsoft.VSTS.TCM.AutomatedTestName', 'value': None}}, 
 				    {'workItem': {'key': 'System.Title', 'value': ' 1. TR > 1.2 TRV > Scenario #1 : [Single Applicant]' }}, 
@@ -107,7 +107,7 @@ def list_test_cases(org, project, pat, plan_id="1250232", suite_id="1264570"):
 	SUITE_ID=suite_id
 	PAT=pat # "t623n5mnkqlowdl5vxvnorcihowssn5is6uech3oki26iolic2dq"
 
-	points_url = f"https://alm-tfs.apps.ci.gc.ca/tfs/{ORG}/{PROJECT}/_apis/test/Plans/{PLAN_ID}/Suites/{SUITE_ID}/points?api-version=7.0"
+	points_url = f"https://myAzureDevOps/tfs/{ORG}/{PROJECT}/_apis/test/Plans/{PLAN_ID}/Suites/{SUITE_ID}/points?api-version=7.0"
 
 	# On-premise TFS requires a colon prefix before base64 encoding a PATs
 	b64_token = base64.b64encode(f":{PAT}".encode("utf-8")).decode("utf-8")
@@ -164,7 +164,7 @@ def list_test_cases(org, project, pat, plan_id="1250232", suite_id="1264570"):
  
 # 2. Create Test Run ID
 def create_test_run(org, project, pat, plan_id, suite_id, run_name, build_id=None):
-    url = f"https://alm-tfs.apps.ci.gc.ca/tfs/{org}/{project}/_apis/test/runs?api-version=7.1"
+    url = f"https://myAzureDevOps/tfs/{org}/{project}/_apis/test/runs?api-version=7.1"
     payload = {
         "name": run_name,
         "plan": {"id": int(plan_id)},
@@ -308,23 +308,23 @@ def update_ado_test_suite(org, project, pat, run_id, target_identity, test_suite
 			ado_test_case['case_name']					# '1. TR > 1.1 eTA > Scenario #1 : [eTA Eligible]'
 			ado_test_case['language']					# 'English'
 			ado_test_case['browser']					# 'Edge Chromium'
-			ado_test_case['environment']				# 'STE-B'
+			ado_test_case['environment']				# 'TEST'
 			ado_test_case['pytest_file']				# 'tests\\test_1260752_eTA_auto_approval.py'
 			ado_test_case['junit_path']					# WindowsPath('results/case_1260752.xml')
 			ado_test_case['outcome']					# 'Passed' or 'Failed'
 
-			url = (f"https://alm-tfs.apps.ci.gc.ca/tfs/{org}/{project}/_apis/test/runs/{run_id}/results?api-version=7.1")
+			url = (f"https://myAzureDevOps/tfs/{org}/{project}/_apis/test/runs/{run_id}/results?api-version=7.1")
 
 			payload = [
 				{
-					"testPoint": { "id": str(ado_test_case['case_contextPointId']) },  # TODO : https://alm-tfs.apps.ci.gc.ca/tfs/IRCC/GCMS/_testPlans/_results?testCaseId=1264114&contextPointId=134859324
+					"testPoint": { "id": str(ado_test_case['case_contextPointId']) },  # TODO : https://myAzureDevOps/tfs/myORG/myPROJECT/_testPlans/_results?testCaseId=1264114&contextPointId=134859324
 					"testCase": {"id": ado_test_case['case_id'] }, 
 					"testCaseRevision": 1, 
 					"testCaseTitle": ado_test_case['case_name'],  # TODO : "1. TR > 1.2 TRV > Scenario #1 : [Single Applicant]"
 					"state": "Completed",
 					"outcome": ado_test_case['outcome'], 
 					"durationInMs": duration_ms, 
-					"comment": "Executed automatically via Playwright script. See: https://alm-tfs.apps.ci.gc.ca/tfs/IRCC/GCMS/_git/qa-automation-playwright",
+					"comment": "Executed automatically via Playwright script. See: https://myAzureDevOps/tfs/myORG/myPROJECT/_git/qa-automation-playwright",
 					"priority": 1, # 1. PRIORITY (integer: 1=High, 2=Medium, 3=Low, etc.)
 					"build": { "id": run_id }, # Replace with your active Azure DevOps Build ID # 2. TESTED BUILD (Pass a reference object mapping to your pipeline build)
 					"owner": target_identity, # Or pass "id": "azure-devops-user-guid"
@@ -373,7 +373,7 @@ def update_ado_test_suite(org, project, pat, run_id, target_identity, test_suite
 				auth = HTTPBasicAuth('', pat)
 				headers = {"Content-Type": "application/json"}				
 				# ADO Endpoint for attachments
-				attachment_url = f"https://alm-tfs.apps.ci.gc.ca/tfs/{org}/{project}/_apis/test/runs/{run_id}/results/{ado_test_case['tc_result_id']}/attachments?api-version=7.1"
+				attachment_url = f"https://myAzureDevOps/tfs/{org}/{project}/_apis/test/runs/{run_id}/results/{ado_test_case['tc_result_id']}/attachments?api-version=7.1"
 				# Attachment metadata and stream payload
 				attachment_payload = {
 					"attachmentType": "GeneralAttachment",
@@ -396,7 +396,7 @@ def update_ado_test_suite(org, project, pat, run_id, target_identity, test_suite
 # 7. Complete Test Run. Set Tes Plan Suite Run ID to 'Complete'
 def complete_test_run(org, project, pat, run_id):
     """Updates an existing test run status to Completed."""
-    url = f"https://alm-tfs.apps.ci.gc.ca/tfs/{org}/{project}/_apis/test/runs/{run_id}?api-version=7.1"
+    url = f"https://myAzureDevOps/tfs/{org}/{project}/_apis/test/runs/{run_id}?api-version=7.1"
     
     payload = {
         "state": "Completed"
@@ -412,7 +412,7 @@ def complete_test_run(org, project, pat, run_id):
 
 
 # MANUAL RUN :
-# > python .\scripts\resolve_test_cases.py --org IRCC --project GCMS --pat t623n5mnkqlowdl5vxvnorcihowssn5is6uech3oki26iolic2dq 
+# > python .\scripts\resolve_test_cases.py --org myORG --project myPROJECT --pat t623n5mnkqlowdl5vxvnorcihowssn5is6uech3oki26iolic2dq 
 #   --plan-id 12 50232 --suite-id 1264570 --run_name Adnane-Pipeline-Run --build_id 12345
 if __name__ == "__main__":
 	parser = argparse.ArgumentParser(description="List Azure DevOps Test Case IDs for a Test Plan suite.")
@@ -483,13 +483,13 @@ if __name__ == "__main__":
 
 
 	# 1. Get Test Case IDs under the Test Plan requested
-	# python .\scripts\resolve_test_cases.py --org IRCC --project GCMS --pat t623n5mnkqlowdl5vxvnorcihowssn5is6uech3oki26iolic2dq 
+	# python .\scripts\resolve_test_cases.py --org myORG --project myPROJECT --pat t623n5mnkqlowdl5vxvnorcihowssn5is6uech3oki26iolic2dq 
 	# --plan-id 1250232 --suite-id 1264570 > test_cases.json
 	test_suite_data = list_test_cases(args.org, args.project, args.pat, args.plan_id, args.suite_id)
 
 
-	# 2. Create Test Run in Azure DevOps (ADO) and get the Run ID : ADO > GCMS > Test Plans > Runs
-	# python .\scripts\create_test_run.py --orge IRCC --project GCMS --pat t623n5mnkqlowdl5vxvnorcihowssn5is6uech3oki26iolic2dq 
+	# 2. Create Test Run in Azure DevOps (ADO) and get the Run ID : ADO > myPROJECT > Test Plans > Runs
+	# python .\scripts\create_test_run.py --orge myORG --project myPROJECT --pat t623n5mnkqlowdl5vxvnorcihowssn5is6uech3oki26iolic2dq 
 	# --plan-id 1250232 --suite-id 1264570 --run_name QM-Playwright-Tests-Run
 	
 	run_id = create_test_run(

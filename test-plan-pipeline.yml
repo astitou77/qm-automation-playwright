@@ -13,13 +13,12 @@ parameters:
 - name: TargetAgent
   displayName: 'Select Target Agent'
   type: string
-  default: 'NNHQ1WS5115856'
+  default: 'Ubuntu-VM-5115856'
   values:
-  - 'NNHQ1WS5115856'
-  - 'NNHQ1WS5115856-2'
-  - 'NNHQ1WS5115856-3'
-  - 'NNHQ1ML5115273'
-  - 'NNHQ??????????-?'
+  - 'Ubuntu-VM-5115856'
+  - 'UbuntuVM-5115856-2'
+  - 'Ubuntu-VM-5115856-3'
+  - 'SUSE-VM-5115273'
 - name: TEST_PLAN_ID
   type: string
   default: "1250232"
@@ -28,7 +27,7 @@ parameters:
   default: "1263109"
 - name: RUN_NAME
   type: string
-  default: "QM Playwright Test Plan Run"
+  default: "Playwright Test Plan Run"
 
 
 # [ D ] RDP Remote into NNHQ1WS5115856
@@ -75,13 +74,13 @@ steps:
 # OUTPUT : test_cases.json file with the list of Test Case ID's in the selected ADO Test Plan
 # -------------------------------------------------------------------------------------------------------------------------
 # TEST :
-# > python .\scripts\resolve_test_cases.py --org IRCC --project GCMS --pat bymtppqlvgmf4di7b7lve7tnv2ekf5mjz5uy2odlqhw3kqrcglya 
+# > python .\scripts\resolve_test_cases.py --org myORG --project myPROJECT --pat bymtppqlvgmf4di7b7lve7tnv2ekf5mjz5uy2odlqhw3kqrcglya 
 # --plan-id 1250232 --suite-id 1264570 --run_name Adnane-Pipeline-Run --build_id 12345 --run-by-id 2a599e4b-6d40-4c71-98af-1129b4c98590 
-# --run-by-name "Stitou, Adnane (IRCC IRCC)" --run-by-email Adnane.Stitou@cic.gc.ca
+# --run-by-name "Smith, John (ORG ORG)" --run-by-email FirstName.LastName@domain.com
 - powershell: |
     python scripts/resolve_test_cases.py `
       --org "IRCC" `
-      --project "GCMS" `
+      --project "myPROJECT" `
       --pat "$(System.AccessToken)" `
       --plan-id "${{ parameters.TEST_PLAN_ID }}" `
       --suite-id "${{ parameters.TEST_SUITE_ID }}" `
